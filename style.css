@@ -1,0 +1,182 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #d1ecf1; /* สีฟ้าคราม */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.vending-machine {
+    width: 70%;
+    background-color: #ffffff; /* พื้นหลังขาว */
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Shadow แบบ soft */
+    text-align: center;
+    position: relative; /* เพื่อให้สามารถใช้ effect position ได้ */
+}
+
+.vending-machine:before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-color: #ff5a5a; /* สีแดง */
+    border-radius: 16px 16px 0 0; /* โค้งที่ด้านบน */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.screen {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.product {
+    background-color: #f9f9f9; /* พื้นหลังสินค้าสีเทาอ่อน */
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-8px); /* ขยับขึ้นเมื่อ hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Shadow เข้มขึ้นเมื่อ hover */
+}
+
+.product:hover::after {
+    content: "เลือกสินค้า";
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ff5a5a; /* สีแดง */
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    opacity: 0; /* เริ่มต้นซ่อนข้อความ */
+    transition: opacity 0.3s ease;
+}
+
+.product:hover::after {
+    opacity: 1; /* แสดงข้อความเมื่อ hover */
+}
+
+.product img {
+    max-width: 75px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.product p {
+    font-size: 1rem;
+    color: #333;
+    margin: 5px 0;
+}
+
+.details {
+    margin-bottom: 20px;
+}
+
+.controls {
+    background-color: #ffffff; /* พื้นหลังสีขาว */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.controls label {
+    font-size: 0.9rem;
+    color: #ff5a5a; /* สีแดงเข้ม */
+    margin-bottom: 5px;
+    display: block;
+}
+
+.controls input {
+    width: 85%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    transition: border 0.3s ease; /* เพิ่มเอฟเฟกต์ */
+}
+
+.controls input:focus {
+    border: 2px solid #ff5a5a; /* Border สีแดงเมื่อมีการคลิก */
+    outline: none; /* ซ่อน outline */
+}
+
+button {
+    width: 90%;
+    padding: 12px;
+    background-color: #007bff; /* สีน้ำเงิน */
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px; /* เพิ่มระยะห่างด้านล่างสำหรับปุ่ม Buy */
+}
+
+button:hover {
+    background-color: #0056b3; /* น้ำเงินเข้มขึ้นเมื่อ hover */
+    transform: scale(1.05); /* ขยายปุ่มเมื่อ hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Shadow เพิ่มขึ้นเมื่อ hover */
+}
+
+#resultMessage {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+#resultMessage.green {
+    color: #28a745; /* สีเขียว */
+}
+
+#resultMessage.red {
+    color: #e04a4a; /* สีแดง */
+}
+
+.cancel-button {
+    margin-top: 20px; /* ระยะห่างด้านบนสำหรับปุ่ม Cancel */
+    padding: 10px 20px; /* ปรับขนาดของปุ่มยกเลิก */
+    background-color: #ffcccb; /* สีชมพูอ่อน */
+    border: none;
+    border-radius: 8px;
+    color: #333; /* สีตัวหนังสือ */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.cancel-button {
+    margin-top: 40px; /* เพิ่มระยะห่างระหว่างปุ่ม Cancel และปุ่มอื่น ๆ */
+}
+.cancel-button:hover {
+    background-color: #ffb3b3; /* สีชมพูเข้มขึ้นเมื่อ hover */
+    transform: scale(1.05); /* ขยายเมื่อ hover */
+}
